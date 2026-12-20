@@ -1,0 +1,37 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and intermediate datasets
+data/raw/
+data/interim/
+
+# Processed data (keep locally)
+data/processed/
+
+# Model files
+ml/saved_models/
+*.pkl
+*.joblib
+*.h5
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
