@@ -1,0 +1,17 @@
+model,dataset,sensor_id,anomaly_rate_percent
+all8_retrained,set1,B1_S1,1.1494252873563218
+all8_retrained,set1,B1_S2,0.0
+all8_retrained,set1,B2_S1,3.4482758620689653
+all8_retrained,set1,B2_S2,1.1494252873563218
+all8_retrained,set1,B3_S1,3.4482758620689653
+all8_retrained,set1,B3_S2,3.4482758620689653
+all8_retrained,set1,B4_S1,21.839080459770116
+all8_retrained,set1,B4_S2,6.896551724137931
+s1_only,set1,B1_S1,1.1494252873563218
+s1_only,set1,B1_S2,1.1494252873563218
+s1_only,set1,B2_S1,3.4482758620689653
+s1_only,set1,B2_S2,1.1494252873563218
+s1_only,set1,B3_S1,3.4482758620689653
+s1_only,set1,B3_S2,3.4482758620689653
+s1_only,set1,B4_S1,14.942528735632186
+s1_only,set1,B4_S2,5.747126436781609

@@ -1,37 +1,291 @@
 
-# Python
+# =====================================================
+# FORGETWIN — PROJECT GITIGNORE
+# =====================================================
+
+# -----------------------------------------------------
+# 1. PYTHON ENVIRONMENTS
+# -----------------------------------------------------
+
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+.python-version
+
+# -----------------------------------------------------
+# 2. PYTHON CACHE & COMPILED FILES
+# -----------------------------------------------------
+
 __pycache__/
 *.py[cod]
-*.pyo
+*$py.class
+*.so
+*.pyd
+
+# -----------------------------------------------------
+# 3. PYTHON PACKAGING & BUILD
+# -----------------------------------------------------
+
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg
+MANIFEST
+
+# -----------------------------------------------------
+# 4. TESTING & COVERAGE
+# -----------------------------------------------------
+
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+nosetests.xml
+junit.xml
+*.cover
 
-# Virtual environment
-venv/
-.venv/
+# -----------------------------------------------------
+# 5. TYPE CHECKERS & LINTERS
+# -----------------------------------------------------
 
-# Jupyter
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.hypothesis/
+
+# -----------------------------------------------------
+# 6. JUPYTER NOTEBOOKS
+# -----------------------------------------------------
+
 .ipynb_checkpoints/
 
-# Raw and intermediate datasets
+# -----------------------------------------------------
+# 7. ENVIRONMENT VARIABLES & SECRETS
+# -----------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+service-account*.json
+
+# -----------------------------------------------------
+# 8. LOGS & TEMPORARY FILES
+# -----------------------------------------------------
+
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# -----------------------------------------------------
+# 9. RAW DATASETS
+# -----------------------------------------------------
+
+# NASA IMS raw recordings can be very large.
+# Keep the dataset locally; do not push raw recordings.
+
+
+# =====================================================
+# DATA MANAGEMENT
+# =====================================================
+
+# Never commit raw datasets
 data/raw/
+data/external/
 data/interim/
 
-# Processed data (keep locally)
-data/processed/
+# Ignore all processed data by default
+data/processed/*
 
-# Model files
-ml/saved_models/
-*.pkl
+# Allow selected final feature datasets
+!data/processed/ims_set1_sensor_features.csv
+!data/processed/ims_set3_sensor_features.csv
+!data/processed/ml_sensor_agnostic/
+data/processed/ml_sensor_agnostic/*
+!data/processed/ml_sensor_agnostic/set2_cleaned/
+data/processed/ml_sensor_agnostic/set2_cleaned/*
+!data/processed/ml_sensor_agnostic/set2_cleaned/ims_set2_cleaned_features.csv
+
+# Allow final model diagnostics
+!data/processed/model_diagnostics/
+data/processed/model_diagnostics/*
+!data/processed/model_diagnostics/corrected_training_composition/
+!data/processed/model_diagnostics/final_calibrated_pipeline/
+
+# Allow final calibrated pipeline outputs
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/
+data/processed/ml_sensor_agnostic/final_calibrated_pipeline/*
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/normalisation_calibration.csv
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/stage_wise_anomaly_summary.csv
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/set1_predictions.csv
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/set2_predictions.csv
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/set3_predictions.csv
+!data/processed/ml_sensor_agnostic/final_calibrated_pipeline/all_predictions.csv
+
+# Keep corrected training composition summaries
+!data/processed/model_diagnostics/corrected_training_composition/
+!data/processed/model_diagnostics/corrected_training_composition/all_predictions.csv
+!data/processed/model_diagnostics/corrected_training_composition/holdout_summary.csv
+!data/processed/model_diagnostics/corrected_training_composition/stage_wise_comparison.csv
+!data/processed/model_diagnostics/corrected_training_composition/overall_summary.csv
+!data/processed/model_diagnostics/corrected_training_composition/calibration_parameters.csv
+!data/processed/model_diagnostics/corrected_training_composition/training_information.csv
+
+
+# -----------------------------------------------------
+# 10. GENERATED DATA & EXPERIMENT OUTPUTS
+# -----------------------------------------------------
+
+# Ignore generated intermediate outputs.
+# Explicitly allow selected processed data below.
+
+data/interim/
+data/temp/
+data/temporary/
+data/processed/**/cache/
+data/processed/**/temp/
+
+# -----------------------------------------------------
+# 11. GENERATED ML MODELS
+# -----------------------------------------------------
+
+# Ignore generated model artifacts by default.
+# Explicitly allow the final deployed model below.
+
 *.joblib
+*.pkl
+*.pickle
 *.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.model
 
-# Environment variables
-.env
+# Keep the final inference model and calibration.
+!ml/saved_models/
+ml/saved_models/*
+!ml/saved_models/final_calibrated/
+ml/saved_models/final_calibrated/*
+!ml/saved_models/final_calibrated/pooled_isolation_forest.joblib
+!ml/saved_models/final_calibrated/normalisation_calibration.csv
 
-# IDE
-.vscode/
+# -----------------------------------------------------
+# 12. FRONTEND — NODE & PACKAGE FILES
+# -----------------------------------------------------
+
+node_modules/
+**/node_modules/
+
+.npm/
+.pnpm-store/
+.yarn/
+.yarn-cache/
+
+# Keep package manifests and lockfiles tracked.
+# package.json, package-lock.json, pnpm-lock.yaml
+# and yarn.lock are intentionally NOT ignored.
+
+# -----------------------------------------------------
+# 13. FRONTEND BUILD OUTPUTS
+# -----------------------------------------------------
+
+dist/
+build/
+.next/
+.nuxt/
+.output/
+.vite/
+.turbo/
+coverage/
+
+# -----------------------------------------------------
+# 14. EDITOR & IDE FILES
+# -----------------------------------------------------
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
 .idea/
+*.sublime-workspace
+*.sublime-project
 
-# OS
+# -----------------------------------------------------
+# 15. OPERATING SYSTEM FILES
+# -----------------------------------------------------
+
 .DS_Store
 Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------
+# 16. DATABASE & LOCAL STORAGE
+# -----------------------------------------------------
+
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# -----------------------------------------------------
+# 17. GENERATED VISUALISATIONS
+# -----------------------------------------------------
+
+# Keep source plotting scripts.
+# Ignore generated image outputs by default.
+
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# -----------------------------------------------------
+# 18. GENERATED DOCUMENTS & EXPORTS
+# -----------------------------------------------------
+
+# Ignore temporary exports, not source documentation.
+*.xlsx
+*.xls
+*.pptx
+*.docx
+
+# -----------------------------------------------------
+# 19. LOCAL CONFIGURATION
+# -----------------------------------------------------
+
+*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+filep.py
+# -----------------------------------------------------
+# END
+# -----------------------------------------------------

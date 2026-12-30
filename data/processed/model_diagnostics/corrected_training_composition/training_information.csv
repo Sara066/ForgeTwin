@@ -1,0 +1,9 @@
+dataset,sensor_id,total_rows,baseline_rows,training_rows,holdout_rows,evaluation_rows
+set1,B1_S1,2156,431,344,87,1725
+set1,B1_S2,2156,431,344,87,1725
+set1,B2_S1,2156,431,344,87,1725
+set1,B2_S2,2156,431,344,87,1725
+set1,B3_S1,2156,431,344,87,1725
+set1,B3_S2,2156,431,344,87,1725
+set1,B4_S1,2156,431,344,87,1725
+set1,B4_S2,2156,431,344,87,1725
